@@ -1,0 +1,25 @@
+import express from 'express';
+import {
+  postAlbum,
+  getAlbums,
+  getAlbumById,
+  putAlbum,
+  deleteAlbum,
+} from '../controller/album-controller.js';
+import {
+  validatePayload,
+  validateQuery,
+} from '../../../middlewares/validate.js';
+import { albumPayloadSchema, albumQuerySchema } from '../validator/schema.js';
+import asyncHandler from '../../../utils/asyncHandler.js';
+
+const router = express.Router();
+
+//endpoint put menggunakan validasi yg sama karena schema validasinya sama
+router.post('/', validatePayload(albumPayloadSchema), asyncHandler(postAlbum));
+router.get('/', validateQuery(albumQuerySchema), asyncHandler(getAlbums));
+router.get('/:id', asyncHandler(getAlbumById));
+router.put('/:id', validatePayload(albumPayloadSchema), asyncHandler(putAlbum));
+router.delete('/:id', asyncHandler(deleteAlbum));
+
+export default router;
