@@ -6,7 +6,7 @@ export const validatePayload = (schema) => (req, res, next) => {
   });
 
   if (error) return next(error);
-  req.body = value;
+  req.validatedBody = value;
   next();
 };
 
@@ -19,6 +19,6 @@ export const validateQuery = (schema) => (req, res, next) => {
 
   if (error) return next(error);
 
-  req.validated = value;
+  req.validatedQuery = value;
   next();
 };

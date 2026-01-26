@@ -15,7 +15,7 @@ export const up = (pgm) => {
       primaryKey: true,
     },
     title: {
-      type: 'TEXT',
+      type: 'VARCHAR(100)',
       notNull: true,
     },
     year: {
@@ -23,11 +23,11 @@ export const up = (pgm) => {
       notNull: true,
     },
     performer: {
-      type: 'TEXT',
+      type: 'VARCHAR(100)',
       notNull: true,
     },
     genre: {
-      type: 'TEXT',
+      type: 'VARCHAR(50)',
       notNull: true,
     },
     duration: {
@@ -35,7 +35,7 @@ export const up = (pgm) => {
       notNull: false,
     },
     album_id: {
-      type: 'TEXT',
+      type: 'VARCHAR(50)',
       notNull: false,
     },
     created_at: {
