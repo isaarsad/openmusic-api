@@ -22,6 +22,11 @@ class UserRepositories {
     };
 
     const result = await this.pool.query(query);
+
+    if (!result.rows[0]) {
+      throw new InvariantError('User gagal ditambahkan');
+    }
+
     return result.rows[0];
   }
 

@@ -63,11 +63,6 @@ class SongRepositories {
     });
 
     return result.rows;
-    /*
-    const result = await this.pool.query(
-      'SELECT id, title, performer FROM songs',
-    );
-    return result.rows; */
   }
 
   async getSongById(id) {
@@ -115,6 +110,18 @@ class SongRepositories {
     }
 
     return result.rows[0];
+  }
+
+  async verifySongExist(id) {
+    const query = {
+      text: 'SELECT 1 FROM songs WHERE id = $1',
+      values: [id],
+    };
+
+    const result = await this.pool.query(query);
+    if (!result.rowCount) {
+      throw new NotFoundError('Lagu tidak ditemukan');
+    }
   }
 }
 
