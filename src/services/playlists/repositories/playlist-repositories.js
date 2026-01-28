@@ -3,10 +3,12 @@ import { Pool } from 'pg';
 import InvariantError from '../../../exceptions/invariant-error.js';
 import NotFoundError from '../../../exceptions/not-found-error.js';
 import AuthorizationError from '../../../exceptions/authorization-error.js';
+import collaborationRepositories from '../../collaborations/repositories/collaboration-repositories.js';
 
 class PlaylistRepositories {
   constructor() {
     this.pool = new Pool();
+    this.collaborationRepositories = collaborationRepositories;
   }
 
   async createPlaylist({ name, owner }) {
@@ -28,32 +30,30 @@ class PlaylistRepositories {
     return result.rows[0];
   }
 
-  async getPlaylistsByOwner(owner) {
+  async _getPlaylistById(id) {
     const query = {
-      text: 'SELECT p.id, p.name, u.username FROM playlists p LEFT JOIN users u ON p.owner = u.id WHERE p.owner = $1',
-      values: [owner],
-    };
-
-    const result = await this.pool.query(query);
-    return result.rows;
-  }
-
-  async verifyPlaylistOwner(id, owner) {
-    const query = {
-      text: 'SELECT owner FROM playlists WHERE id = $1',
+      text: 'SELECT * FROM playlists WHERE id = $1',
       values: [id],
     };
-
     const result = await this.pool.query(query);
 
     if (!result.rowCount) {
       throw new NotFoundError('Playlist tidak ditemukan');
     }
+    return result.rows[0];
+  }
 
-    const playlist = result.rows[0];
-    if (playlist.owner !== owner) {
-      throw new AuthorizationError('Anda tidak berhak mengakses resource ini');
-    }
+  async getPlaylistsByOwner(owner) {
+    const query = {
+      text: `SELECT p.id, p.name, u.username FROM playlists p 
+            LEFT JOIN users u ON p.owner = u.id 
+            LEFT JOIN collaborations c ON c.playlist_id = p.id 
+            WHERE p.owner = $1 OR c.user_id = $1`,
+      values: [owner],
+    };
+
+    const result = await this.pool.query(query);
+    return result.rows;
   }
 
   async deletePlaylist(id) {
@@ -127,6 +127,20 @@ class PlaylistRepositories {
         'Lagu gagal dihapus. Lagu tidak ditemukan di playlist ini',
       );
     }
+  }
+
+  async verifyPlaylistOwner(id, owner) {
+    const playlist = await this._getPlaylistById(id);
+    if (playlist.owner !== owner) {
+      throw new AuthorizationError('Anda tidak berhak mengakses resource ini');
+    }
+  }
+
+  async verifyPlaylistAccess(playlistId, userId) {
+    const playlist = await this._getPlaylistById(playlistId);
+    if (playlist.owner === userId) return;
+
+    await this.collaborationRepositories.verifyCollaborator(playlistId, userId);
   }
 }
 
