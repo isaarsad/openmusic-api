@@ -17,8 +17,8 @@ const authenticationToken = async (req, res, next) => {
     }
 
     const payload = await TokenManager.verifyAccessToken(token);
-    // TAMBAHIN INI BUAT NGINTIP:
-    console.log('Isi Token:', payload);
+
+    //console.log('Isi Token:', payload);
     req.user = { id: payload.id };
     return next();
   } catch (error) {

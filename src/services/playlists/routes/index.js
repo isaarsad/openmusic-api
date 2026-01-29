@@ -6,6 +6,7 @@ import {
   getPlaylists,
   deletePlaylist,
   deleteSongFromPlaylist,
+  getPlaylistActivities,
 } from '../controller/playlist-controller.js';
 import { validatePayload } from '../../../middlewares/validate.js';
 import {
@@ -37,6 +38,11 @@ router.delete(
   authenticationToken,
   validatePayload(songIdPayloadSchema),
   asyncHandler(deleteSongFromPlaylist),
+);
+router.get(
+  '/:id/activities',
+  authenticationToken,
+  asyncHandler(getPlaylistActivities),
 );
 
 export default router;
