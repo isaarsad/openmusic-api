@@ -1,20 +1,21 @@
 import jwt from 'jsonwebtoken';
 import InvariantError from '../exceptions/invariant-error.js';
+import config from '../utils/config.js';
 
 const TokenManager = {
   generateAccessToken: (payload) =>
-    jwt.sign(payload, process.env.ACCESS_TOKEN_KEY, {
-      expiresIn: Number(process.env.ACCESS_TOKEN_AGE),
+    jwt.sign(payload, config.token.accessTokenKey, {
+      expiresIn: config.token.accessTokenAge,
     }),
 
   generateRefreshToken: (payload) =>
-    jwt.sign(payload, process.env.REFRESH_TOKEN_KEY, {
-      expiresIn: Number(process.env.REFRESH_TOKEN_AGE),
+    jwt.sign(payload, config.token.refreshTokenKey, {
+      expiresIn: config.token.refreshTokenAge,
     }),
 
   verifyRefreshToken: (refreshToken) => {
     try {
-      const artifacts = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_KEY);
+      const artifacts = jwt.verify(refreshToken, config.token.refreshTokenKey);
       return artifacts;
     } catch {
       throw new InvariantError('Refresh token tidak valid');
@@ -23,7 +24,7 @@ const TokenManager = {
 
   verifyAccessToken: (accessToken) => {
     try {
-      const artifacts = jwt.verify(accessToken, process.env.ACCESS_TOKEN_KEY);
+      const artifacts = jwt.verify(accessToken, config.token.accessTokenKey);
       return artifacts;
     } catch {
       throw new InvariantError('Access token tidak valid');
