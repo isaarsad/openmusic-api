@@ -7,6 +7,6 @@ import asyncHandler from '../../../utils/asyncHandler.js';
 const router = express.Router();
 
 router.post('/', validatePayload(userPayloadSchema), asyncHandler(postUser));
-router.get('/:id', asyncHandler(getUserById));
+router.get('/:userId', asyncHandler(getUserById));
 
 export default router;

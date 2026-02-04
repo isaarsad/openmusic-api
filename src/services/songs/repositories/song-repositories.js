@@ -80,12 +80,29 @@ class SongRepositories {
     return result.rows.map(mapDBToModel)[0];
   }
 
-  async updateSong({ id, title, year, performer, genre, duration, albumId }) {
+  async updateSong({
+    songId,
+    title,
+    year,
+    performer,
+    genre,
+    duration,
+    albumId,
+  }) {
     const updatedAt = new Date().toISOString();
 
     const query = {
       text: 'UPDATE songs SET title = $1, year = $2, performer = $3, genre = $4, duration = $5, album_id = $6, updated_at = $7 WHERE id = $8 RETURNING id',
-      values: [title, year, performer, genre, duration, albumId, updatedAt, id],
+      values: [
+        title,
+        year,
+        performer,
+        genre,
+        duration,
+        albumId,
+        updatedAt,
+        songId,
+      ],
     };
 
     const result = await this.pool.query(query);

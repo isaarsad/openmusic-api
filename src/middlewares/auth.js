@@ -19,7 +19,7 @@ const authenticationToken = async (req, res, next) => {
     const payload = await TokenManager.verifyAccessToken(token);
 
     //console.log('Isi Token:', payload);
-    req.user = { id: payload.id };
+    req.user = { userId: payload.id };
     return next();
   } catch (error) {
     return response(res, 401, error.message, null);

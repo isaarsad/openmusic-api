@@ -5,7 +5,7 @@ import activityRepositories from '../repositories/activity-repositories.js';
 
 export const postPlaylist = async (req, res) => {
   const { name } = req.validatedBody;
-  const { id: owner } = req.user;
+  const { userId: owner } = req.user;
 
   const playlist = await playlistRepositories.createPlaylist({ name, owner });
 
@@ -15,26 +15,26 @@ export const postPlaylist = async (req, res) => {
 };
 
 export const getPlaylists = async (req, res) => {
-  const { id: owner } = req.user;
+  const { userId: owner } = req.user;
   const playlists = await playlistRepositories.getPlaylistsByOwner(owner);
 
   return response(res, 200, 'Playlist sukses ditampilkan', { playlists });
 };
 
 export const deletePlaylist = async (req, res) => {
-  const { id } = req.params;
-  const { id: owner } = req.user;
+  const { playlistId } = req.params;
+  const { userId: owner } = req.user;
 
-  await playlistRepositories.verifyPlaylistOwner(id, owner);
-  await playlistRepositories.deletePlaylist(id);
+  await playlistRepositories.verifyPlaylistOwner(playlistId, owner);
+  await playlistRepositories.deletePlaylist(playlistId);
 
   return response(res, 200, 'Playlists berhasil dihapus');
 };
 
 export const postSongToPlaylist = async (req, res) => {
-  const { id: playlistId } = req.params;
+  const { playlistId } = req.params;
   const { songId } = req.validatedBody;
-  const { id: userId } = req.user;
+  const { userId } = req.user;
 
   await playlistRepositories.verifyPlaylistAccess(playlistId, userId);
   await songRepositories.verifySongExist(songId);
@@ -51,8 +51,8 @@ export const postSongToPlaylist = async (req, res) => {
 };
 
 export const getPlaylistSongs = async (req, res) => {
-  const { id: playlistId } = req.params;
-  const { id: owner } = req.user;
+  const { playlistId } = req.params;
+  const { userId: owner } = req.user;
 
   await playlistRepositories.verifyPlaylistAccess(playlistId, owner);
   const playlist = await playlistRepositories.getPlaylistWithSongs(playlistId);
@@ -63,9 +63,9 @@ export const getPlaylistSongs = async (req, res) => {
 };
 
 export const deleteSongFromPlaylist = async (req, res) => {
-  const { id: playlistId } = req.params;
+  const { playlistId } = req.params;
   const { songId } = req.validatedBody;
-  const { id: userId } = req.user;
+  const { userId } = req.user;
 
   await playlistRepositories.verifyPlaylistAccess(playlistId, userId);
   await playlistRepositories.deleteSongFromPlaylist(playlistId, songId);
@@ -79,8 +79,8 @@ export const deleteSongFromPlaylist = async (req, res) => {
 };
 
 export const getPlaylistActivities = async (req, res) => {
-  const { id: playlistId } = req.params;
-  const { id: credentialId } = req.user;
+  const { playlistId } = req.params;
+  const { userId: credentialId } = req.user;
 
   await playlistRepositories.verifyPlaylistAccess(playlistId, credentialId);
 

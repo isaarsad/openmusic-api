@@ -4,7 +4,7 @@ import playlistRepositories from '../../playlists/repositories/playlist-reposito
 import userRepositories from '../../users/repositories/user-repositories.js';
 
 export const postCollaboration = async (req, res) => {
-  const { id: owner } = req.user;
+  const { userId: owner } = req.user;
   const { playlistId, userId } = req.validatedBody;
 
   await playlistRepositories.verifyPlaylistOwner(playlistId, owner);
@@ -20,7 +20,7 @@ export const postCollaboration = async (req, res) => {
 };
 
 export const deleteCollaboration = async (req, res) => {
-  const { id: owner } = req.user;
+  const { userId: owner } = req.user;
   const { playlistId, userId } = req.validatedBody;
 
   await playlistRepositories.verifyPlaylistOwner(playlistId, owner);

@@ -18,8 +18,12 @@ const router = express.Router();
 //endpoint put menggunakan validasi yg sama karena schema validasinya sama
 router.post('/', validatePayload(albumPayloadSchema), asyncHandler(postAlbum));
 router.get('/', validateQuery(albumQuerySchema), asyncHandler(getAlbums));
-router.get('/:id', asyncHandler(getAlbumById));
-router.put('/:id', validatePayload(albumPayloadSchema), asyncHandler(putAlbum));
-router.delete('/:id', asyncHandler(deleteAlbum));
+router.get('/:albumId', asyncHandler(getAlbumById));
+router.put(
+  '/:albumId',
+  validatePayload(albumPayloadSchema),
+  asyncHandler(putAlbum),
+);
+router.delete('/:albumId', asyncHandler(deleteAlbum));
 
 export default router;

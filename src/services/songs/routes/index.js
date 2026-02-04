@@ -18,8 +18,12 @@ const router = express.Router();
 //endpoint put menggunakan validasi yg sama karena schema validasinya sama
 router.post('/', validatePayload(songPayloadSchema), asyncHandler(postSong));
 router.get('/', validateQuery(songQuerySchema), asyncHandler(getSongs));
-router.get('/:id', asyncHandler(getSongById));
-router.put('/:id', validatePayload(songPayloadSchema), asyncHandler(putSong));
-router.delete('/:id', asyncHandler(deleteSong));
+router.get('/:songId', asyncHandler(getSongById));
+router.put(
+  '/:songId',
+  validatePayload(songPayloadSchema),
+  asyncHandler(putSong),
+);
+router.delete('/:songId', asyncHandler(deleteSong));
 
 export default router;

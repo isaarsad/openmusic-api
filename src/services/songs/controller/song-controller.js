@@ -25,19 +25,19 @@ export const getSongs = async (req, res) => {
 };
 
 export const getSongById = async (req, res) => {
-  const { id } = req.params;
-  const song = await songRepositories.getSongById(id);
+  const { songId } = req.params;
+  const song = await songRepositories.getSongById(songId);
 
   return response(res, 200, 'Lagu sukses ditampilkan', { song });
 };
 
 export const putSong = async (req, res) => {
-  const { id } = req.params;
+  const { songId } = req.params;
   const { title, year, performer, genre, duration, albumId } =
     req.validatedBody;
 
   await songRepositories.updateSong({
-    id,
+    songId,
     title,
     year,
     performer,
@@ -50,8 +50,8 @@ export const putSong = async (req, res) => {
 };
 
 export const deleteSong = async (req, res) => {
-  const { id } = req.params;
-  await songRepositories.deleteSong(id);
+  const { songId } = req.params;
+  await songRepositories.deleteSong(songId);
 
   return response(res, 200, 'Lagu berhasil dihapus');
 };

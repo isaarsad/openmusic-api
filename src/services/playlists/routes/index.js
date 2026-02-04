@@ -25,22 +25,30 @@ router.post(
   asyncHandler(postPlaylist),
 );
 router.get('/', authenticationToken, asyncHandler(getPlaylists));
-router.delete('/:id', authenticationToken, asyncHandler(deletePlaylist));
+router.delete(
+  '/:playlistId',
+  authenticationToken,
+  asyncHandler(deletePlaylist),
+);
 router.post(
-  '/:id/songs',
+  '/:playlistId/songs',
   authenticationToken,
   validatePayload(songIdPayloadSchema),
   asyncHandler(postSongToPlaylist),
 );
-router.get('/:id/songs', authenticationToken, asyncHandler(getPlaylistSongs));
+router.get(
+  '/:playlistId/songs',
+  authenticationToken,
+  asyncHandler(getPlaylistSongs),
+);
 router.delete(
-  '/:id/songs',
+  '/:playlistId/songs',
   authenticationToken,
   validatePayload(songIdPayloadSchema),
   asyncHandler(deleteSongFromPlaylist),
 );
 router.get(
-  '/:id/activities',
+  '/:playlistId/activities',
   authenticationToken,
   asyncHandler(getPlaylistActivities),
 );

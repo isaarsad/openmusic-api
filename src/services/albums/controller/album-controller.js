@@ -19,18 +19,18 @@ export const getAlbums = async (req, res) => {
 };
 
 export const getAlbumById = async (req, res) => {
-  const { id } = req.params;
-  const album = await albumRepositories.getAlbumById(id);
+  const { albumId } = req.params;
+  const album = await albumRepositories.getAlbumById(albumId);
 
   return response(res, 200, 'Album sukses ditampilkan', { album });
 };
 
 export const putAlbum = async (req, res) => {
-  const { id } = req.params;
+  const { albumId } = req.params;
   const { name, year } = req.validatedBody;
 
   await albumRepositories.updateAlbum({
-    id,
+    albumId,
     name,
     year,
   });
@@ -39,8 +39,8 @@ export const putAlbum = async (req, res) => {
 };
 
 export const deleteAlbum = async (req, res) => {
-  const { id } = req.params;
-  await albumRepositories.deleteAlbum(id);
+  const { albumId } = req.params;
+  await albumRepositories.deleteAlbum(albumId);
 
   return response(res, 200, 'Album berhasil dihapus');
 };
