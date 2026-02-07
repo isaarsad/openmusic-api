@@ -16,6 +16,13 @@ const config = {
     host: loadEnv('HOST'),
     port: loadEnv('PORT'),
   },
+  pg: {
+    user: loadEnv('PGUSER'),
+    host: loadEnv('PGHOST'),
+    database: loadEnv('PGDATABASE'),
+    password: loadEnv('PGPASSWORD'),
+    port: loadEnv('PGPORT'),
+  },
   token: {
     accessTokenKey: loadEnv('ACCESS_TOKEN_KEY'),
     accessTokenAge: Number(loadEnv('ACCESS_TOKEN_AGE')),
