@@ -33,7 +33,7 @@ class AlbumRepositories {
 
   async getAlbumById(id) {
     const queryAlbum = {
-      text: 'SELECT id, name, year FROM albums WHERE id = $1',
+      text: 'SELECT id, name, year, cover_url as "coverUrl" FROM albums WHERE id = $1',
       values: [id],
     };
     const albumResult = await this.pool.query(queryAlbum);
@@ -82,6 +82,21 @@ class AlbumRepositories {
 
     if (!result.rows.length) {
       throw new NotFoundError('Album gagal dihapus. Id tidak ditemukan');
+    }
+
+    return result.rows[0];
+  }
+
+  async editAlbumCoverById(id, coverUrl) {
+    const query = {
+      text: 'UPDATE albums SET cover_url =$1 WHERE id = $2 RETURNING id',
+      values: [coverUrl, id],
+    };
+
+    const result = await this.pool.query(query);
+
+    if (!result.rows.length) {
+      throw new NotFoundError('Gagal memperbaharui album. Id tidak ditemukan');
     }
 
     return result.rows[0];

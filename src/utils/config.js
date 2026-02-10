@@ -4,7 +4,7 @@ import 'dotenv/config';
 const loadEnv = (key) => {
   const value = process.env[key];
 
-  if (value === undefined) {
+  if (value === undefined || value === '') {
     throw new Error(`Config Error: ${key} is missing from .env`);
   }
 
@@ -31,6 +31,9 @@ const config = {
   },
   s3: {
     bucketName: loadEnv('AWS_BUCKET_NAME'),
+    region: loadEnv('AWS_REGION'),
+    accessKeyId: loadEnv('AWS_ACCESS_KEY_ID'),
+    secretAccessKey: loadEnv('AWS_SECRET_ACCESS_KEY'),
   },
   rabbitMq: {
     server: loadEnv('RABBITMQ_SERVER'),

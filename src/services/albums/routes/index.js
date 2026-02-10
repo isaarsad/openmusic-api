@@ -12,6 +12,7 @@ import {
 } from '../../../middlewares/validate.js';
 import { albumPayloadSchema, albumQuerySchema } from '../validator/schema.js';
 import asyncHandler from '../../../utils/asyncHandler.js';
+import storageRoutes from '../../storage/routes/index.js';
 
 const router = express.Router();
 
@@ -25,5 +26,7 @@ router.put(
   asyncHandler(putAlbum),
 );
 router.delete('/:albumId', asyncHandler(deleteAlbum));
+
+router.use('/:albumId/covers', storageRoutes);
 
 export default router;
